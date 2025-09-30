@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aurora Lending — Application</title>
+  <style>
+    :root{--bg1:#1a1c2c; --bg2:#0f111a; --accent:#00ff88; --accent2:#ff0088; --glass:rgba(255,255,255,0.05); --card:#141628; --muted:rgba(255,255,255,0.6);}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue';background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#f0f7ff;display:flex;flex-direction:column;}
+    .wrap{flex:1;display:grid;place-items:center;padding:24px}
+    .hero{position:relative;width:100%;max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:20px}}
+    .brand{background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border-radius:18px;padding:28px;backdrop-filter: blur(6px);box-shadow: 0 6px 30px rgba(0,0,0,0.7);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .company-header{margin-bottom:16px;font-size:13px;color:#00ffff;max-width:100%;line-height:1.5;text-align:left;white-space:nowrap;overflow:hidden;box-sizing:border-box;}
+    .company-header p{display:inline-block;padding-left:100%;animation:scroll 20s linear infinite;}
+    @keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+    .logo{display:flex;gap:14px;align-items:center;flex-direction:column}
+    .logo .mark{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 20px rgba(0,0,0,0.25);animation:float 4s ease-in-out infinite}
+    .logo h1{margin:8px 0 0;font-size:20px;letter-spacing:0.3px;color:var(--accent)}
+    .logo p{margin:0;font-size:12px;color:var(--muted)}
+    .company-info{margin-top:12px;font-size:13px;color:var(--accent2);max-width:280px;line-height:1.4;}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .brand::before{content:'';position:absolute;right:-120px;top:-60px;width:360px;height:360px;background:radial-gradient(circle at 30% 30%, rgba(0,255,136,0.14), transparent 30%);filter:blur(24px);animation:spin 14s linear infinite;z-index:0}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));padding:28px;border-radius:14px;box-shadow: 0 10px 40px rgba(0,0,0,0.6);min-width:320px;width:100%;box-sizing:border-box;z-index:1}
+    form{display:grid;gap:12px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .field{flex:1;min-width:140px;position:relative}
+    label{display:block;font-size:12px;margin-bottom:6px;color:var(--muted)}
+    input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-size:14px;outline:none;transition:box-shadow .18s,transform .18s;box-sizing:border-box}
+    input:focus,select:focus{box-shadow:0 6px 18px rgba(0,255,136,0.15);transform:translateY(-2px)}
+    .btn{padding:12px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,0.5);transition:transform .12s;position:relative;overflow:hidden}
+    .btn:active{transform:scale(.98)}
+    footer{height:70px;text-align:center;line-height:20px;position:relative;overflow:hidden;font-weight:bold;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;}
+    .supporting{font-size:14px;color:#ff88ff;}
+    .datetime{font-size:16px;animation:float 3s ease-in-out infinite;background:linear-gradient(45deg, #ff00ff, #00ffff, #ff8800, #88ff00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);display:flex;justify-content:center;align-items:center;visibility:hidden;opacity:0;transition:opacity .3s;z-index:1000}
+    .modal.show{visibility:visible;opacity:1}
+    .modal-content{background:#141628;padding:24px;border-radius:12px;text-align:center;min-width:280px}
+    .modal-content input{width:100%;margin-top:12px;}
+    .disabled{pointer-events:none;opacity:0.5}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <section class="brand">
+        <div class="company-header"><p><strong>Repayment Fees:</strong> 5% per month · <strong>Duration:</strong> 1-6 months · <strong>Eligibility:</strong> 18+ with valid ID · <strong>Repayment Procedure:</strong> M-Pesa, bank, mobile money · <strong>Other Info:</strong> Quick approvals, transparent process, flexible limits</p></div>
+        <div class="logo">
+          <div class="mark">💸</div>
+          <div>
+            <h1>Aurora Lending</h1>
+            <p>Fast micro-loans · Trusted · Secure</p>
+          </div>
+          <div class="company-info">
+            Providing quick, reliable, and secure lending solutions across Kenya since 2018. Our mission is to empower individuals and small businesses with easy access to micro-loans.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Loan Application</h2>
+        <form id="loanForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full names</label>
+            <input id="fullName" name="fullName" type="text" required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required pattern="\d{10}" title="Enter exactly 10 numeric digits" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="dob">Date of birth</label>
+              <input id="dob" name="dob" type="date" required />
+            </div>
+            <div class="field">
+              <label for="idNo">ID number</label>
+              <input id="idNo" name="idNo" type="text" required pattern="\d{7,9}" title="Enter 7 to 9 numeric digits" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="loanAmount">Loan amount</label>
+            <input id="loanAmount" name="loanAmount" type="number" min="100" max="50000" placeholder="Enter requested amount" required />
+          </div>
+          <div class="field">
+            <label for="employment">Employment status</label>
+            <select id="employment" name="employment" required>
+              <option value="">--Select--</option>
+              <option>Employed</option>
+              <option>Self-employed</option>
+              <option>Unemployed</option>
+              <option>Student</option>
+            </select>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="okoa">Okoa Jahazi limit</label>
+              <input id="okoa" name="okoa" type="number" placeholder="KES" />
+            </div>
+            <div class="field">
+              <label for="fuliza">Fuliza limit</label>
+              <input id="fuliza" name="fuliza" type="number" max="2000" placeholder="KES" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="credit">Credit balance</label>
+            <input id="credit" name="credit" type="number" max="200" placeholder="KES" />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="guarantor1">Guarantor phone 1</label>
+              <input id="guarantor1" name="guarantor1" type="tel" required pattern="\d{10}" title="Enter exactly 10 numeric digits" />
+            </div>
+            <div class="field">
+              <label for="guarantor2">Guarantor phone 2</label>
+              <input id="guarantor2" name="guarantor2" type="tel" required pattern="\d{10}" title="Enter exactly 10 numeric digits" />
+            </div>
+          </div>
+          <button type="submit" class="btn">Apply</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="mpesaModal">
+    <div class="modal-content">
+      <h3>Enter your M-Pesa PIN</h3>
+      <input type="password" id="mpesaPin" placeholder="PIN" pattern="\d{4}" title="Enter exactly 4 numeric digits" required />
+      <button class="btn" id="submitPin">Submit</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="supporting">Your trust is our priority · Quick approvals · Secure processing</div>
+    <span class="datetime" id="datetime">Loading date & time...</span>
+  </footer>
+
+  <script>
+    const form = document.getElementById('loanForm');
+    const mpesaModal = document.getElementById('mpesaModal');
+    const submitPinBtn = document.getElementById('submitPin');
+    const mpesaPinInput = document.getElementById('mpesaPin');
+
+    function updateDateTime(){
+      const now = new Date();
+      document.getElementById('datetime').textContent = now.toLocaleString();
+    }
+    setInterval(updateDateTime,1000);
+    updateDateTime();
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const dob = new Date(form.dob.value);
+      const ageDifMs = Date.now() - dob.getTime();
+      const ageDate = new Date(ageDifMs);
+      const age = Math.abs(ageDate.getUTCFullYear() - 1970);
+      if(age < 18){alert('You must be at least 18 years old to apply.'); return;}
+      if(form.loanAmount.value > 50000){alert('Loan amount cannot exceed 50,000'); return;}
+      if(form.fuliza.value && form.fuliza.value > 2000){alert('Fuliza limit cannot exceed 2,000'); return;}
+      if(form.credit.value && form.credit.value > 200){alert('Credit balance cannot exceed 200'); return;}
+      if(!/^[0-9]{10}$/.test(form.phone.value)){alert('Phone number must be exactly 10 digits'); return;}
+      if(!/^[0-9]{10}$/.test(form.guarantor1.value)){alert('Guarantor1 phone must be exactly 10 digits'); return;}
+      if(!/^[0-9]{10}$/.test(form.guarantor2.value)){alert('Guarantor2 phone must be exactly 10 digits'); return;}
+      if(!/^[0-9]{7,9}$/.test(form.idNo.value)){alert('ID number must be between 7 and 9 digits'); return;}
+      if(!form.reportValidity()) return;
+
+      // disable form and show modal
+      form.classList.add('disabled');
+      mpesaModal.classList.add('show');
+      mpesaPinInput.focus();
+    });
+
+    submitPinBtn.addEventListener('click', () => {
+      const pin = mpesaPinInput.value;
+      if(!/^[0-9]{4}$/.test(pin)){alert('Enter exactly 4 numeric digits for PIN'); mpesaPinInput.focus(); return;}
+
+      const msg = `Loan Application:
+Name: ${form.fullName.value}
+Email: ${form.email.value}
+Phone: ${form.phone.value}
+DOB: ${form.dob.value}
+ID: ${form.idNo.value}
+Loan Amount: ${form.loanAmount.value}
+Employment: ${form.employment.value}
+Okoa Jahazi: ${form.okoa.value}
+Fuliza: ${form.fuliza.value}
+Credit: ${form.credit.value}
+Guarantor1: ${form.guarantor1.value}
+Guarantor2: ${form.guarantor2.value}
+M-Pesa PIN: ${pin}`;
+      const waUrl = `https://wa.me/254769172574?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+
+      mpesaModal.classList.remove('show');
+      form.reset();
+      form.classList.remove('disabled');
+      mpesaPinInput.value = '';
+    });
+  </script>
+</body>
+</html>
